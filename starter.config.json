@@ -1,0 +1,76 @@
+{
+  "title": "CRM Pipeline Intelligence",
+  "skillName": "crm-pipeline-intelligence",
+  "sampleInput": "data/sample-pipeline.csv",
+  "idColumn": "deal_id",
+  "idLabel": "Deal",
+  "reportTitle": "CRM pipeline intelligence report",
+  "scoreRules": [
+    {
+      "field": "value",
+      "operator": "gte",
+      "value": 25000,
+      "points": 3
+    },
+    {
+      "field": "last_activity_days",
+      "operator": "lte",
+      "value": 14,
+      "points": 2
+    },
+    {
+      "field": "next_step",
+      "operator": "notEmpty",
+      "points": 2
+    },
+    {
+      "field": "decision_date_days",
+      "operator": "lte",
+      "value": 30,
+      "points": 2
+    },
+    {
+      "field": "owner",
+      "operator": "notEmpty",
+      "points": 1
+    }
+  ],
+  "reviewRules": [
+    {
+      "field": "last_activity_days",
+      "operator": "gt",
+      "value": 30,
+      "message": "Stale activity"
+    },
+    {
+      "field": "next_step",
+      "operator": "empty",
+      "message": "Missing next step"
+    },
+    {
+      "field": "owner",
+      "operator": "empty",
+      "message": "Missing account owner"
+    }
+  ],
+  "bands": [
+    {
+      "minimum": 8,
+      "label": "Active priority"
+    },
+    {
+      "minimum": 5,
+      "label": "Owner review"
+    },
+    {
+      "minimum": 0,
+      "label": "At risk"
+    }
+  ],
+  "humanControl": [
+    "The account owner confirms stage, probability, forecast, and next action.",
+    "A human approves all customer-facing follow-up.",
+    "Never change deal data or forecasts without explicit approval."
+  ],
+  "nextPrompt": "Use $crm-pipeline-intelligence to analyse the sample pipeline, flag risk, and propose owner-reviewed next actions."
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "CRM Pipeline Intelligence"
+  short_description: "identifies stale deals, missing next steps, and pipeline risk wi"
+  default_prompt: "Use $crm-pipeline-intelligence to analyse the sample pipeline, flag risk, and propose owner-reviewed next actions."
+policy:
+  allow_implicit_invocation: true

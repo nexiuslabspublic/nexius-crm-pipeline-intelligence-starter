@@ -1,0 +1,17 @@
+{
+  "name": "nexius-crm-pipeline-intelligence-starter",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A local-first Codex starter that identifies stale deals, missing next steps, and pipeline risk without modifying a CRM.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node .agents/skills/crm-pipeline-intelligence/scripts/run.mjs",
+    "validate": "node scripts/validate-starter.mjs",
+    "test": "npm run validate && node --test",
+    "setup:private": "node scripts/create-private-workspace.mjs"
+  },
+  "license": "MIT"
+}

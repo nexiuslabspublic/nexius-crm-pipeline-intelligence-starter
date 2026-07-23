@@ -1,0 +1,4 @@
+deal_id,account,value,stage,last_activity_days,next_step,decision_date_days,owner
+D-101,Atlas Manufacturing,48000,Proposal,9,Confirm security review,21,Mina
+D-102,Brightworks,18000,Discovery,42,,75,
+D-103,Cedar Health,72000,Negotiation,18,Review commercial exceptions,14,Leo
